@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fresh,act,clubs,catalog} from '../src/career-core.mjs';
+import {worldInit} from '../src/world.mjs';
+import {progressAge,npcMarket,evolveSquads,legacyScore} from '../src/club-economy.mjs';
+import {validateBackup} from '../src/backup.mjs';
+function state(){const s=fresh();worldInit(s,clubs);return s}
+function play(s){if(s.world.cup.pending)act(s,'extraCup',{choice:'skip'});if(s.world.national.pending)act(s,'extraNational',{choice:'skip'});if(s.pyramid.continental.pending)act(s,'extraContinental',{choice:'skip'});for(const a of ['journey','travel','locker','brief','warmup','kickoff'])act(s,a);while(s.match.phase!=='done'){const m=s.match;if(m.phase==='feed')act(s,'matchTick');else if(m.phase==='half')act(s,'half');else act(s,'shot',{result:m.chances[m.index].kind==='pass'?'pass':'goal'})}act(s,'finish')}
+function balanced(s){assert.equal(s.world.players.length,576);assert.equal(new Set(s.world.players.map(p=>p.id)).size,576);for(const c of clubs){const p=s.world.players.filter(p=>p.club===c.id);assert.equal(p.length,18);assert.equal(new Set(p.map(p=>p.slot)).size,18)}}
+test('32 accounts and weekly finances',()=>{const s=state(),e=s.clubEconomy.north,b=e.cash;assert.equal(Object.keys(s.clubEconomy).length,32);play(s);assert.ok(e.income>0&&e.expenses>0);assert.equal(e.cash,b+e.income-e.expenses)});
+test('age development and decline',()=>{const s=state(),p=s.player,v=p.stats.vision;progressAge(s);assert.equal(p.stats.vision,v+1);p.age=36;const pace=p.stats.pace;progressAge(s);assert.equal(p.stats.pace,pace-2)});
+test('academy replaces retiring veteran',()=>{const s=state(),p=s.world.players[0],id=p.id;p.age=36;evolveSquads(s,clubs,s.world.players,2027);assert.equal(p.age,18);assert.notEqual(p.id,id);balanced(s)});
+test('NPC transfers preserve finances and squad slots',()=>{const s=state(),before=Object.values(s.clubEconomy).reduce((a,e)=>a+e.cash,0);npcMarket(s,clubs,s.world.players,2027,()=>.5);assert.ok(s.npcTransfers.length>0);assert.equal(Object.values(s.clubEconomy).reduce((a,e)=>a+e.cash,0),before);balanced(s)});
+test('season rollover and backup preserve promoted players',()=>{const s=state();s.world.players[0].age=36;for(let i=0;i<14;i++)play(s);assert.equal(s.year,2027);assert.equal(s.playerAwards.length,1);assert.ok(s.npcTransfers.length>0);assert.ok(s.academyHistory.length>0);const ids=s.world.players.map(p=>p.id).join();worldInit(s,clubs);assert.equal(s.world.players.map(p=>p.id).join(),ids);const b=validateBackup(JSON.stringify(s),clubs,catalog);assert.equal(b.clubEconomy.north.cash,s.clubEconomy.north.cash);balanced(b)});
+test('player transfer charges target budget',()=>{const s=state();s.offers=[{club:'west',wage:300,status:'offer'}];const cash=s.clubEconomy.west.cash;act(s,'transfer',{id:'west',choice:'accept'});assert.equal(s.clubEconomy.west.cash,cash-1800);assert.equal(s.player.club,'west')});
+test('legacy scoring',()=>{const s=state();assert.equal(legacyScore(s).points,0);s.career.goals=100;assert.ok(legacyScore(s).points>=200)});
+test('24 seasons maintain valid squads and finances',()=>{const s=state();for(let i=0;i<336;i++)play(s);assert.equal(s.player.age,40);assert.equal(s.retired,true);assert.equal(s.playerAwards.length,24);assert.equal(s.ageHistory.length,24);balanced(s);assert.ok(Object.values(s.clubEconomy).every(e=>Number.isFinite(e.cash)&&e.cash>=0));assert.ok(s.npcTransfers.length>0&&s.academyHistory.length>0)});
