@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {fresh,act} from '../src/career-core.mjs';
 import {extend} from '../src/progression.mjs';
 const state=()=>extend(fresh());
-function play(s){for(const op of ['journey','travel','locker','brief','warmup','kickoff'])act(s,op);const m=s.match;while(m.phase!=='done'){if(m.phase==='feed')act(s,'matchTick');else if(m.phase==='half')act(s,'half');else act(s,'shot',{result:m.chances[m.index].kind==='pass'?'pass':'goal'})}act(s,'finish');return m}
+function play(s){if(s.world?.cup.pending)act(s,'extraCup',{choice:'skip'});if(s.world?.national.pending)act(s,'extraNational',{choice:'skip'});for(const op of ['journey','travel','locker','brief','warmup','kickoff'])act(s,op);const m=s.match;while(m.phase!=='done'){if(m.phase==='feed')act(s,'matchTick');else if(m.phase==='half')act(s,'half');else act(s,'shot',{result:m.chances[m.index].kind==='pass'?'pass':'goal'})}act(s,'finish');return m}
 test('save migration',()=>{const s=state();assert.equal(s.player.injury,null);assert.equal(s.career.starts,0)});
 test('weekly reward paid once',()=>{const s=state();act(s,'rest');act(s,'weeklyClaim',{id:'wrest'});assert.equal(s.player.money,1030);assert.throws(()=>act(s,'weeklyClaim',{id:'wrest'}))});
 test('starter 90 minutes',()=>{const s=state();for(const k of Object.keys(s.player.stats))s.player.stats[k]=80;s.player.form=85;s.player.rel.coach=90;assert.equal(play(s).role,'starter');assert.equal(s.career.minutes,90)});
