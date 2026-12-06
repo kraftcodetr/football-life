@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {launch,advance,DT,keeperStep,checkPass,checkWall,checkPost} from './physics.mjs';
 const careerParams=new URLSearchParams(location.search);const careerMode=['career','training'].includes(careerParams.get('mode'))&&window.parent!==window;const careerToken=careerParams.get('token')||'';const safeNumber=(key,def,min,max)=>{const v=careerParams.get(key);return v===null?def:Math.max(min,Math.min(max,Number(v)||0))};
-const kind=careerParams.get('kind')||'legacy';const modern=careerMode&&kind!=='legacy';const distance=kind==='penalty'?11:18;const receiverX=2.2;const hard=careerParams.get('difficulty')==='hard';let keeper={x:0,reaction:hard?.16:.26,speed:hard?4.5:3.5,reach:hard?.9:.78};const $=id=>document.getElementById(id);const arena=$('arena');let renderer;
+const kind=careerParams.get('kind')||'legacy';const modern=careerMode&&kind!=='legacy';const distance=kind==='penalty'?11:18;const receiverX=2.2;const hard=careerParams.get('difficulty')==='hard';let keeper={x:0,reaction:hard?.26:.43,speed:hard?3.5:2.25,reach:hard?.78:.58};const $=id=>document.getElementById(id);const arena=$('arena');let renderer;
 try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});}catch(e){$('loading').textContent='Bu cihazda WebGL 2 kullanılamıyor. Donanım hızlandırmasını kontrol et.';throw e;}
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;arena.prepend(renderer.domElement);
 const scene=new T.Scene();scene.background=new T.Color(0x9ebac4);scene.fog=new T.Fog(0xa3bac4,70,170);
