@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHalf,step,report,isOffside,tackle,kick} from '../src/fullmatch-engine.mjs';
+import {fresh,act} from '../src/career-core.mjs';
+function run(m,input=()=>({})){for(let i=0;i<1501&&!m.done;i++)step(m,input(m,i));assert.ok(m.done);return report(m)}
+test('22 AI agents finish a half',()=>{const m=createHalf({role:'reserve'});const r=run(m);assert.equal(m.players.length,22);assert.equal(r.minutes,0);assert.ok(m.players.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.z)))});
+test('controlled player moves',()=>{const m=createHalf();const p=m.players[m.userIndex],x=p.x;for(let i=0;i<10;i++)step(m,{dx:1});assert.ok(p.x>x+1)});
+test('offside and onside',()=>{const m=createHalf(),a=m.players[9],b=m.players[10];a.x=5;b.x=50;assert.ok(isOffside(m,a,b));b.x=-4;assert.ok(!isOffside(m,a,b))});
+test('two yellow cards remove a player',()=>{const m=createHalf(),p=m.players[m.userIndex],o=m.players[19];p.x=o.x=1;p.z=o.z=0;m.ball.owner=o.id;tackle(m,p,true);p.x=o.x;p.z=o.z;m.ball.owner=o.id;tackle(m,p,true);assert.equal(m.red,1);assert.ok(p.off)});
+test('controlled goal and restart',()=>{const m=createHalf(),p=m.players[m.userIndex];for(const q of m.players)if(q.id!==p.id){q.x=-40;q.z=30;q.decision=10}p.x=49;p.z=0;m.ball.owner=p.id;m.restart=0;kick(m,p,{x:53,z:0},{shot:true});for(let i=0;i<12&&m.my===0;i++)step(m,{});assert.equal(m.goals,1);assert.equal(m.players[m.ball.owner].team,1)});
+test('bench plays in second half',()=>{assert.equal(run(createHalf({role:'bench',half:1})).minutes,0);const b=run(createHalf({role:'bench',half:2}));assert.ok(b.minutes>0&&b.minutes<=35)});
+test('both full halves settle exactly once',()=>{const s=fresh();for(const a of ['journey','travel','locker','brief','warmup'])act(s,a);act(s,'kickoff',{mode:'full'});function half(){const m=s.match,p=s.player;return run(createHalf({seed:m.fullSeed??s.seed,half:m.fullHalf,role:m.role,position:p.position,energy:p.energy,skill:p.stats.shot,pace:p.stats.pace,passSkill:p.stats.pass,cards:m.fullCards,sentOff:!!m.fullRed}),(h,i)=>({dx:1,dz:Math.sin(i/50),call:true,shoot:true,tackle:true}))}const a=half();act(s,'fullHalf',{report:a});assert.throws(()=>act(s,'fullHalf',{report:a}));act(s,'half');const b=half();act(s,'fullHalf',{report:b});act(s,'finish');assert.equal(s.week,1);assert.equal(s.last.my,a.my+b.my);assert.equal(s.last.minutes,a.minutes+b.minutes);assert.equal(s.last.mode,'full')});
