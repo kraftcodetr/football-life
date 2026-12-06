@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHalf,step,kick,tackle,restartAt,report} from '../src/fullmatch-engine.mjs';
+import {createAudio} from '../src/audio.mjs';
+test('penalty within defending box',()=>{const m=createHalf(),p=m.players[19],o=m.players[9];p.x=o.x=40;p.z=o.z=0;m.ball.owner=o.id;tackle(m,p,true);assert.equal(m.setPiece.type,'penalty');assert.equal(m.setPiece.team,0);assert.equal(m.ball.x,41.5);assert.equal(m.players[11].x,51.5)});
+test('outside box free kick',()=>{const m=createHalf(),p=m.players[19],o=m.players[9];p.x=o.x=30;p.z=o.z=0;m.ball.owner=o.id;tackle(m,p,true);assert.equal(m.setPiece.type,'free')});
+test('controlled penalty waits for shot',()=>{const m=createHalf();restartAt(m,0,40,0,'Penaltı','penalty');for(let i=0;i<25;i++)step(m,{dx:1});assert.equal(m.ball.x,41.5);assert.equal(m.setPiece.type,'penalty');step(m,{shoot:true,aim:1});assert.equal(m.setPiece,null);assert.equal(m.shots,1);assert.equal(m.ball.owner,null)});
+test('throw-in exempt from offside',()=>{const m=createHalf();restartAt(m,0,20,32,'Taç','throw');const p=m.players[m.setPiece.taker],q=m.players.find(q=>q.team===0&&q.id!==p.id);q.x=51.5;q.z=0;assert.ok(kick(m,p,q));assert.equal(m.setPiece,null)});
+test('indirect kick cannot score directly',()=>{const m=createHalf();restartAt(m,0,50,0,'Endirekt','indirect');const p=m.players[m.setPiece.taker];for(const q of m.players)if(q.id!==p.id){q.x=-30;q.z=30;q.decision=10}kick(m,p,{x:53,z:0},{shot:true});for(let i=0;i<10&&!m.setPiece;i++)step(m,{});assert.equal(m.my,0);assert.equal(m.setPiece.type,'goalkick')});
+test('corner when defender last touched',()=>{const m=createHalf();Object.assign(m.ball,{owner:null,x:52.4,z:10,vx:10,vz:0,last:13,flight:1});step(m,{});assert.equal(m.setPiece.type,'corner');assert.equal(m.setPiece.team,0)});
+test('ten automated halves complete',()=>{for(let seed=1;seed<=10;seed++){const m=createHalf({seed,role:'reserve'});for(let i=0;i<1501&&!m.done;i++)step(m,{});assert.ok(m.done);assert.equal(report(m).minutes,0);assert.ok(m.players.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.z)))}});
+test('disabled audio safe without browser',()=>{const a=createAudio(false);a.unlock();a.play('goal');a.setEnabled(true);a.play('kick')});
