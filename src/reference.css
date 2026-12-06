@@ -53,3 +53,33 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 .shell.yk-reference .ref-detail .entry{background:linear-gradient(#154a70,#08263f)!important;border-color:#387faa!important}
 .shell.yk-reference .ref-detail .btn{background:linear-gradient(#129cde,#08539e)!important;border-color:#65e5ff!important}
 @media(max-height:500px) and (orientation:landscape){.shell.yk-classic.yk-reference:not(.yk-menu){width:min(100vw,62dvh)!important}}
+
+/* Reference polish: isolate all four controls from the global nav transform. */
+.shell.yk-classic.yk-reference:not(.yk-menu){width:min(100vw,56.25dvh,650px)!important;height:100dvh!important}
+.ref-stage{font-family:"Arial Narrow","Roboto Condensed","Liberation Sans Narrow",Arial,sans-serif;font-weight:700;font-style:italic;text-shadow:0 1px 1px #000b;line-height:1.12;-webkit-font-smoothing:antialiased}
+.ref-stage .ref-part{font-family:inherit;font-weight:700;font-style:italic;letter-spacing:0;line-height:1.1;text-shadow:0 1px 2px #000b;image-rendering:auto}
+.ref-stage .ref-home,.ref-stage .ref-help,.ref-stage .ref-logo{background-size:contain}
+.ref-stage .ref-player-art{background-size:100% auto;background-position:left bottom}
+.ref-stage .ref-name b,.ref-stage .ref-name span,.ref-stage .ref-money span,.ref-stage .ref-buy span,.ref-stage .ref-energy span,.ref-stage .ref-rank span{top:50%;transform:translateY(-50%);line-height:1.08}
+.ref-stage .ref-name b{font-size:3.55cqw;font-weight:700;left:5%;width:65%}.ref-stage .ref-name span{font-size:3.7cqw;right:4%}
+.ref-stage .ref-money span{font-size:3.05cqw}.ref-stage .ref-buy span{font-size:2.65cqw}.ref-stage .ref-rank span,.ref-stage .ref-energy span{font-size:2.65cqw}
+.ref-stage .ref-tabs{left:1%;right:1%;gap:.5%;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ref-stage .ref-tab span{left:40%;right:2%;top:50%;transform:translateY(-48%);font-size:3.05cqw;font-weight:700;line-height:1;white-space:nowrap;letter-spacing:-.025em;text-align:left}
+.ref-stage .ref-meters{padding:1.6% 2%;gap:2%}
+.ref-stage .ref-meter{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ref-stage .ref-meter i{background-size:100% 100%}.ref-stage .ref-meter b{top:auto;font-size:2.75cqw;line-height:1.1}.ref-stage .ref-meter span{font-size:1.85cqw;line-height:1}
+.ref-stage .ref-cards{left:2.7%;right:2.7%;top:47.6%;height:28.1%;gap:3.5% 2%}
+.ref-stage .ref-card{background-size:100% 100%;isolation:isolate}
+.ref-stage .ref-card:before{content:"";position:absolute;inset:4% 2.5%;border-radius:2.8cqw;background:linear-gradient(180deg,#ffffff26,transparent 27%,transparent 77%,#ffffff0e);pointer-events:none}
+.ref-stage .ref-card strong,.ref-stage .ref-card small,.ref-stage .ref-card b{left:6%;right:auto;overflow:visible;text-overflow:clip;font-weight:700}
+.ref-stage .ref-card strong{top:10%;max-width:91%;font-size:4.5cqw;line-height:1.08;white-space:nowrap;letter-spacing:-.035em}
+.ref-stage .ref-card.ref-boots strong{font-size:4.1cqw;max-width:91%}
+.ref-stage .ref-card i{top:36%;width:39%}
+.ref-stage .ref-card small{top:47%;max-width:62%;font-size:2.45cqw;line-height:1.18;white-space:nowrap;font-weight:600;letter-spacing:-.025em}
+.ref-stage .ref-card b{top:65%;max-width:61%;font-size:3.45cqw;line-height:1.12;display:block;white-space:normal;overflow-wrap:normal;word-break:normal;letter-spacing:-.025em}
+.ref-stage .ref-staff b{font-size:3.25cqw}
+.ref-stage .ref-nav{position:absolute!important;inset:77.7% 2.5% auto 3.5%!important;width:auto!important;max-width:none!important;height:15.1%!important;transform:none!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.32fr)!important;gap:1.2%!important;align-items:center!important;z-index:5;overflow:visible;background:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+.ref-stage .ref-nav>.ref-part{position:relative!important;inset:auto!important;transform:none!important;display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;min-width:0!important;max-width:none!important;height:76%!important;min-height:0!important;max-height:none!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;margin:0!important;padding:0!important}
+.ref-stage .ref-nav>.ref-play{height:100%!important}
+.ref-stage .ref-nav span{position:absolute;left:0;right:0;bottom:11%;margin:0;font-size:3.85cqw;font-weight:700;line-height:1.05;white-space:nowrap;text-align:center}
+.ref-stage .ref-ticker span{top:50%;transform:translateY(-63%);font-size:3.3cqw;font-weight:700;line-height:1.08}

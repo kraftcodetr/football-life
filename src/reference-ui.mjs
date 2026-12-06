@@ -14,6 +14,6 @@ export function renderReference({p,screen,esc,euro,overall,rank,staff,boot,stock
  '<div class="ref-tabs" role="navigation" aria-label="Kariyer sekmeleri">'+tab('hub','ref-tab-status','Durum')+tab('contracts','ref-tab-contract','Sözleşme')+tab('sponsors','ref-tab-sponsor','Sponsorlar')+'</div>'+
  '<div class="ref-content-panel"></div>'+
  (screen==='hub'?'<div class="ref-meters">'+meter('YETENEK',overall)+meter('MUTLULUK',p.happiness??p.morale)+meter('LÜKS',p.prestige)+'</div><div class="ref-cards">'+card('staff','ref-staff','Ekip','Sahip oldukların:',staff)+card('boots','ref-boots','Kramponlar','Sahip oldukların:',boot)+card('drinks','ref-drinks','YK','Sahip oldukların:',stock+' Kutu')+card('inventory','ref-drink','YK İç','Şunu içeceksin:',drinkName)+'</div>':'<div class="ref-detail">'+body+'</div>')+
- '<nav class="ref-nav" aria-label="Ana navigasyon">'+go('league','ref-league','Lig','<span>Lig</span>')+go('training','ref-training','Yetenek','<span>Yetenek</span>')+go('life','ref-life','Hayat','<span>Hayat</span>')+go(next,'ref-play','Maça ilerle')+'</nav>'+
+ '<div class="ref-nav" role="navigation" aria-label="Ana navigasyon">'+go('league','ref-league','Lig','<span>Lig</span>')+go('training','ref-training','Yetenek','<span>Yetenek</span>')+go('life','ref-life','Hayat','<span>Hayat</span>')+go(next,'ref-play','Maça ilerle')+'</div>'+
  go('inbox','ref-ticker','Mesajlar ve haberler','<span>'+esc(ticker)+'</span>')+'</section>';
 }
