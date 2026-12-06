@@ -8,7 +8,7 @@ export function validateBackup(raw,clubs,catalog){
  const fail=()=>{throw Error("Desteklenmeyen veya bozuk Football Life kaydı.")};
  function inspect(x,depth=0){if(depth>24)fail();if(x===null||typeof x==="boolean")return;if(typeof x==="number"){if(!Number.isFinite(x)||Math.abs(x)>1e12)fail();return}if(typeof x==="string"){if(x.length>4000||/[<>&"'\x60]/.test(x))fail();return}if(Array.isArray(x)){if(x.length>10000)fail();x.forEach(v=>inspect(v,depth+1));return}if(!object(x))fail();for(const [k,v] of Object.entries(x)){if(!/^[\p{L}\p{N}_-]+$/u.test(k)||["__proto__","prototype","constructor"].includes(k))fail();inspect(v,depth+1)}}
  // Text values are escaped before display; native logs can contain apostrophes, so normalize those only for validation.
- const checked=JSON.parse(JSON.stringify(s));function normalize(x){if(Array.isArray(x))return x.map(normalize);if(object(x)){for(const k of Object.keys(x))x[k]=normalize(x[k]);return x}return typeof x==="string"?x.replace(/['"]/g,""):x}
+ const checked=JSON.parse(JSON.stringify(s));function normalize(x){if(Array.isArray(x))return x.map(normalize);if(object(x)){for(const k of Object.keys(x))x[k]=normalize(x[k]);return x}return typeof x==="string"?x.replace(/'/g,"’").replace(/"/g,"”"):x}
  inspect(normalize(checked));
  if(!object(s)||s.version!==2||!integer(s.year,2026,2100)||!integer(s.week,0,13)||!integer(s.days,0,3)||!integer(s.seed,0,4294967295))fail();
  const p=s.player;if(!object(p)||typeof p.name!=="string"||p.name.length>30||!clubs.some(c=>c.id===p.club)||!["ST","CM","RW","CB","GK"].includes(p.position)||!integer(p.age,16,40)||!num(p.money,0,1e10)||!num(p.wage,0,1e8))fail();
@@ -27,5 +27,5 @@ export function validateBackup(raw,clubs,catalog){
  // Advanced data is optional in older versions. Reject malformed containers.
  for(const k of ["trainingHistory","claimed","seasonArchive","posts","lifeEvents","transferHistory"])if(s[k]!==undefined&&!Array.isArray(s[k]))fail();
  if(s.world&&(!object(s.world)||!Array.isArray(s.world.players)||!object(s.world.stats)||!object(s.world.cup)||!object(s.world.national)||!Array.isArray(s.world.awards)||!Array.isArray(s.world.news)||!Array.isArray(s.world.cupArchive)))fail();
- return s;
+ return checked;
 }
