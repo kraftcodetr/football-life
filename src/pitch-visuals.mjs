@@ -8,7 +8,7 @@ export function footballer(T,scene,color,x,z,style={}){
 const g=new T.Group(),i=Math.abs(Math.round(x*13+z*7))%5;const M=(color,roughness=.85)=>new T.MeshStandardMaterial({color,roughness});const skin=M(style.skin??skinColors[i],.76),hair=M(style.hair??hairColors[i]),shirt=new T.MeshStandardMaterial({map:jersey(T,color,style.stripes),roughness:.88}),shorts=M(style.shorts??0x242a31),sock=M(style.sock??color),boot=M(0x151c20,.5),trim=M(0xe5e7e4),sole=M(0x60666b);
 const part=(parent,geo,mat,x,y,z,sx=1,sy=1,sz=1)=>{const o=new T.Mesh(geo,mat);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o};
 const ell=(p,m,x,y,z,a,b,c)=>part(p,new T.SphereGeometry(1,16,12),m,x,y,z,a,b,c);
-const shape=(p,m,pts,x,y,z,sx=1,sz=1)=>part(p,new T.LatheGeometry(pts.map(([a,b])=>new T.Vector2(a,b)),20),m,x,y,z,sx,1,sz);
+const shape=(p,m,pts,x,y,z,sx=1,sz=1)=>part(p,new T.LatheGeometry([...pts].sort((a,b)=>a[1]-b[1]).map(([a,b])=>new T.Vector2(a,b)),20),m,x,y,z,sx,1,sz);
 const body=new T.Group();g.add(body);
 shape(body,shirt,[[.17,0],[.205,.09],[.225,.25],[.247,.40],[.205,.49],[.11,.53]],0,1.02,0,1,.68);
 ell(body,shorts,0,.94,0,.211,.15,.145);
