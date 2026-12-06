@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fresh,act,clubs} from '../src/career-core.mjs';
+import {worldInit} from '../src/world.mjs';
+import {ambitionInit,earnXP,matchAmbition} from '../src/ambition.mjs';
+function state(){const s=fresh();worldInit(s,clubs);ambitionInit(s);return s}
+function play(s){if(s.world.cup.pending)act(s,'extraCup',{choice:'skip'});if(s.world.national.pending)act(s,'extraNational',{choice:'skip'});if(s.pyramid.continental.pending)act(s,'extraContinental',{choice:'skip'});for(const a of ['journey','travel','locker','brief','warmup','kickoff'])act(s,a);while(s.match.phase!=='done'){const m=s.match;if(m.phase==='feed')act(s,'matchTick');else if(m.phase==='half')act(s,'half');else act(s,'shot',{result:m.chances[m.index].kind==='pass'?'pass':'goal'})}act(s,'finish')}
+test('XP remainder, skill prerequisites and duplicate guard',()=>{const s=state();earnXP(s,350);assert.equal(s.player.skillPoints,3);assert.equal(s.player.xp,50);assert.throws(()=>act(s,'skillUnlock',{id:'shot2'}));const old=s.player.stats.shot;act(s,'skillUnlock',{id:'shot1'});act(s,'skillUnlock',{id:'shot2'});assert.equal(s.player.stats.shot,old+5);assert.equal(s.player.skillPoints,0);assert.throws(()=>act(s,'skillUnlock',{id:'shot1'}))});
+test('training awards XP and seasonal progress',()=>{const s=state();act(s,'trainingStart',{id:'shot'});for(let i=0;i<3;i++)act(s,'trainingAnswer',{answer:'goal'});act(s,'trainingFinish');assert.equal(s.seasonPlan.progress.trains,1);assert.equal(s.career.xpEarned,30)});
+test('season target paid once',()=>{const s=state();s.seasonPlan.progress.matches=8;const balance=s.player.money;act(s,'seasonClaim',{id:'appear'});assert.equal(s.player.money,balance+300);assert.throws(()=>act(s,'seasonClaim',{id:'appear'}))});
+test('coach replacement and history',()=>{const s=state();s.week=6;s.coach.patience=10;matchAmbition(s,{played:true,goals:0,assists:0,rating:5,minutes:90,opp:1,red:0,my:0},()=>{});assert.equal(s.coach.serial,1);assert.equal(s.coachHistory.length,1);assert.equal(s.coach.patience,70)});
+test('season archive and automatic payout',()=>{const s=state();s.seasonPlan.progress.trains=10;for(let i=0;i<14;i++)play(s);assert.equal(s.year,2027);assert.equal(s.seasonPlan.year,2027);assert.equal(s.seasonPlanArchive.length,1);assert.ok(s.seasonPlanArchive[0].targets.find(x=>x.id==='develop').claimed)});
+test('24 scripted seasons retire at 40',()=>{const s=state();for(let i=0;i<336;i++)play(s);assert.equal(s.player.age,40);assert.equal(s.retired,true);assert.equal(s.year,2050);assert.equal(s.seasonPlanArchive.length,24);assert.equal(s.seasonArchive.length,24);assert.ok(s.player.money>=0);assert.ok(Number.isFinite(s.career.xpEarned))});
