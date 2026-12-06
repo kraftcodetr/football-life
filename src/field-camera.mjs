@@ -1,3 +1,4 @@
-export const FIELD_VIEW={height:66,centerZ:22.5,elevation:72*Math.PI/180};
-export function fieldView(width,height,{centerX=0,centerZ=FIELD_VIEW.centerZ}={}){const aspect=Math.max(.01,width/Math.max(1,height)),h=FIELD_VIEW.height,hw=h*aspect/2;return {left:-hw,right:hw,top:h/2,bottom:-h/2,centerX,centerZ,cameraY:65*Math.sin(FIELD_VIEW.elevation),cameraZ:centerZ+65*Math.cos(FIELD_VIEW.elevation)}}
-export function screenPoint(x,y,z,width,height,options){const a=fieldView(width,height,options),r=FIELD_VIEW.elevation;return {x:width*(.5+(x-a.centerX)/(a.right-a.left)),y:height*(.5+((z-a.centerZ)*Math.sin(r)-y*Math.cos(r))/FIELD_VIEW.height)}}
+// Oblique broadcast camera, framed to the playable moment rather than the whole pitch.
+export const FIELD_VIEW={height:33,centerZ:13.5,elevation:49*Math.PI/180};
+export function fieldView(width,height,{centerX=0,distance=18,kind='open'}={}){const aspect=Math.max(.1,width/Math.max(1,height)),r=FIELD_VIEW.elevation,centerZ=distance*.56+3.2,minWidth=kind==='cross'?23:kind==='penalty'?12.5:18.5,h=Math.max(28,(distance+20)*Math.sin(r)/.86,minWidth/aspect),hw=h*aspect/2;return {left:-hw,right:hw,top:h/2,bottom:-h/2,centerX,centerZ,cameraY:65*Math.sin(r),cameraZ:centerZ+65*Math.cos(r),height:h}}
+export function screenPoint(x,y,z,width,height,options){const a=fieldView(width,height,options),r=FIELD_VIEW.elevation;return {x:width*(.5+(x-a.centerX)/(a.right-a.left)),y:height*(.5+((z-a.centerZ)*Math.sin(r)-y*Math.cos(r))/a.height)}}
