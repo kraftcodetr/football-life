@@ -26,3 +26,4 @@ export function keeperStep(k,s,oldZ,dt){if(s.elapsed>k.reaction){const time=Math
 export function checkPass(s,oldZ,receiverX){if(oldZ>1&&s.z<=1)s.result=Math.abs(s.x-receiverX)<.85&&s.y<1.1&&Math.hypot(s.vx,s.vz)<22?"pass":"badpass";else if(s.result)s.result="badpass";return s}
 export function checkWall(s,oldZ){if(oldZ>9&&s.z<=9&&Math.abs(s.x)<1.65&&s.y<1.85)s.result="blocked";return s}
 export function checkPost(s){if(s.result==="miss"&&s.z<0&&((Math.abs(Math.abs(s.x)-3.66)<.17&&s.y<2.6)||(Math.abs(s.y-2.44)<.17&&Math.abs(s.x)<3.83)))s.result="post";return s}
+export function checkCross(s,oldZ,receiverX){if(oldZ>1&&s.z<=1)s.result=Math.abs(s.x-receiverX)<1.35&&s.y>=.45&&s.y<2.65&&Math.hypot(s.vx,s.vz)<29?"pass":"badpass";else if(s.result)s.result="badpass";return s}
