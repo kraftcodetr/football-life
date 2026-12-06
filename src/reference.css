@@ -83,3 +83,12 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 .ref-stage .ref-nav>.ref-play{height:100%!important}
 .ref-stage .ref-nav span{position:absolute;left:0;right:0;bottom:11%;margin:0;font-size:3.85cqw;font-weight:700;line-height:1.05;white-space:nowrap;text-align:center}
 .ref-stage .ref-ticker span{top:50%;transform:translateY(-63%);font-size:3.3cqw;font-weight:700;line-height:1.08}
+
+/* Keep the label anchored inside the square sprite on tall phones as well. */
+.ref-stage .ref-nav>.ref-part{aspect-ratio:1 / 1;height:auto!important;max-height:100%!important;align-self:center}
+.ref-stage .ref-nav>.ref-play{aspect-ratio:169 / 160;height:auto!important}
+.ref-stage .ref-nav span{bottom:10%;font-size:3.65cqw}
+.ref-stage .ref-card.ref-boots strong{font-size:3.95cqw;letter-spacing:-.04em}
+.ref-stage .ref-card b{max-width:56%;font-size:3.15cqw}
+.ref-stage .ref-staff b{font-size:3.05cqw}
+.ref-stage .ref-tab span{font-size:2.95cqw}
