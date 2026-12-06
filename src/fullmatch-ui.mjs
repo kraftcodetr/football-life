@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {createHalf,step,report,active,STEP,HALF_SECONDS} from './fullmatch-engine.mjs';
 const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),num=(k,d,a,b)=>{const n=q.get(k);return n===null?d:Math.max(a,Math.min(b,Number(n)||0))};
-const m=createHalf({seed:num('seed',734,0,4294967295),half:num('half',1,1,2),role:q.get('role')||'starter',position:q.get('position')||'ST',skill:num('skill',50,0,100),passSkill:num('pass',50,0,100),pace:num('pace',50,0,100),energy:num('energy',90,0,100),difficulty:q.get('difficulty')||'normal',yellow:num('yellow',0,0,1),sentOff:q.get('sentOff')==='1'});
+const m=createHalf({seed:num('seed',734,0,4294967295),half:num('half',1,1,2),role:q.get('role')||'starter',position:q.get('position')||'ST',skill:num('skill',50,0,100),passSkill:num('pass',50,0,100),pace:num('pace',50,0,100),energy:num('energy',90,0,100),difficulty:q.get('difficulty')||'normal',yellow:num('yellow',0,0,1),sentOff:q.get('sentOff')==='1',cards:(q.get('cards')||'').split(',').map(Number)});
 const baseMy=num('my',0,0,100),baseOpp=num('opp',0,0,100);
 let renderer;try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});}catch(e){$('overlayTitle').textContent='WebGL açılamadı. Kritik pozisyon modunu kullan.';throw e}
 const pitch=$('pitch');pitch.prepend(renderer.domElement);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setClearColor(0x173529);
