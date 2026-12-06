@@ -18,7 +18,7 @@ export function validateBackup(raw,clubs,catalog){
  for(const k of ["goalBonus","assistBonus","contractEnd"])if(!num(p[k],0,1e9))fail();
  for(const [group,prop,owned] of [["boots","boot","ownedBoots"],["homes","home","ownedHomes"],["cars","car","ownedCars"]])if(!catalog[group].some(x=>x.id===p[prop])||!Array.isArray(p[owned])||p[owned].some(id=>!catalog[group].some(x=>x.id===id)))fail();
  if(!object(p.drinks)||!object(p.staff)||!catalog.agents.some(x=>x.id===p.agent)||!object(s.career)||!object(s.season)||!object(s.table)||!object(s.settings))fail();
- for(const c of clubs)for(const k of ["p","w","d","l","gf","ga","pts"])if(!num(s.table[c.id]?.[k],0,10000))fail();
+ for(const c of clubs){if(!s.pyramid&&c.league&&!s.table[c.id])continue;for(const k of ["p","w","d","l","gf","ga","pts"])if(!num(s.table[c.id]?.[k],0,10000))fail();}if(s.pyramid){if(!object(s.pyramid.membership)||clubs.some(c=>!["north1","north2","anatolia1","anatolia2"].includes(s.pyramid.membership[c.id]))||["north1","north2","anatolia1","anatolia2"].some(id=>clubs.filter(c=>s.pyramid.membership[c.id]===id).length!==8)||!object(s.pyramid.continental)||!Array.isArray(s.pyramid.continental.teams)||!Array.isArray(s.pyramid.movements)||!Array.isArray(s.pyramid.champions)||!Array.isArray(s.pyramid.continentalArchive))fail();}
  for(const k of ["matches","goals","assists"])if(!num(s.career[k],0,1e8)||!num(s.season[k],0,1e8))fail();
  for(const k of ["history","inbox","offers","ledger"])if(!Array.isArray(s[k]))fail();
  for(const h of s.history)if(!object(h)||!num(h.rating,0,10)||!num(h.my,0,100)||!num(h.opp,0,100))fail();
