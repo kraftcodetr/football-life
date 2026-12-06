@@ -1,0 +1,3 @@
+export const FIELD_VIEW={height:66,centerZ:22.5,elevation:72*Math.PI/180};
+export function fieldView(width,height,{centerX=0,centerZ=FIELD_VIEW.centerZ}={}){const aspect=Math.max(.01,width/Math.max(1,height)),h=FIELD_VIEW.height,hw=h*aspect/2;return {left:-hw,right:hw,top:h/2,bottom:-h/2,centerX,centerZ,cameraY:65*Math.sin(FIELD_VIEW.elevation),cameraZ:centerZ+65*Math.cos(FIELD_VIEW.elevation)}}
+export function screenPoint(x,y,z,width,height,options){const a=fieldView(width,height,options),r=FIELD_VIEW.elevation;return {x:width*(.5+(x-a.centerX)/(a.right-a.left)),y:height*(.5+((z-a.centerZ)*Math.sin(r)-y*Math.cos(r))/FIELD_VIEW.height)}}
