@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {conditions} from '../src/environment.mjs';
+import {launch,advance} from '../src/physics.mjs';
+import {createHalf,step,kick,report} from '../src/fullmatch-engine.mjs';
+test('deterministic match weather and venue',()=>{const e=conditions(2026,4,'north');assert.deepEqual(e,conditions(2026,4,'north'));assert.ok(e.venue>=0&&e.venue<4);assert.ok(new Set(Array.from({length:14},(_,i)=>conditions(2026,i,'north').weather)).size>=3)});
+test('weather changes bounce',()=>{const a=launch({bounce:.47}),b=launch({bounce:.25});Object.assign(a,{y:.12,vy:-4});Object.assign(b,{y:.12,vy:-4});advance(a);advance(b);assert.ok(a.vy>b.vy&&b.vy>0)});
+test('wind changes shot trajectory',()=>{const a=launch({wind:6}),b=launch({wind:-6});for(let i=0;i<50;i++){advance(a);advance(b)}assert.ok(a.x>b.x)});
+test('snow reduces traction',()=>{const a=createHalf(),b=createHalf({weather:'snow'}),x=a.players[a.userIndex].x;for(let i=0;i<10;i++){step(a,{dx:1});step(b,{dx:1})}assert.ok(a.players[a.userIndex].x-x>b.players[b.userIndex].x-x)});
+test('lofted pass rises',()=>{const m=createHalf(),p=m.players[m.userIndex];m.ball.owner=p.id;assert.ok(kick(m,p,{id:10,x:10,z:12},{loft:true}));for(let i=0;i<6;i++)step(m,{});assert.ok(m.ball.y>.34)});
+test('header and volley',()=>{for(const h of [1.8,.9]){const m=createHalf(),p=m.players[m.userIndex];Object.assign(m.ball,{owner:null,x:p.x,z:p.z,y:h,vy:0,vx:0,vz:0});m.restart=0;step(m,{shoot:true});assert.equal(m.shots,1);assert.ok(m.log.some(e=>e.text===(h>1.5?'Kafa vuruşu':'Vole')))}});
+test('goalkeeper catches in own area',()=>{const m=createHalf({position:'GK'}),p=m.players[0];Object.assign(m.ball,{owner:null,x:p.x+1.8,z:p.z,y:1.6,vy:0,vx:-4,vz:0});m.restart=0;step(m,{tackle:true});assert.equal(m.ball.owner,0);assert.ok(m.log.some(e=>e.text==='Kaleci kurtarışı'))});
+test('all weather modes finish a half',()=>{for(const weather of ['clear','rain','snow','wind']){const m=createHalf({weather,role:'reserve'});for(let i=0;i<1501&&!m.done;i++)step(m,{});assert.ok(m.done&&Number.isFinite(m.ball.y));assert.equal(report(m).minutes,0)}});
