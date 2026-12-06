@@ -92,3 +92,33 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 .ref-stage .ref-card b{max-width:56%;font-size:3.15cqw}
 .ref-stage .ref-staff b{font-size:3.05cqw}
 .ref-stage .ref-tab span{font-size:2.95cqw}
+
+/* 1.7.2 — independent, crisp typography and measured hit areas. */
+.ref-stage{font-family:Inter,"Segoe UI",Roboto,system-ui,Arial,sans-serif;font-style:normal;font-weight:700;letter-spacing:0;text-shadow:0 1px 2px #041c3390}
+.ref-stage .ref-part{font:inherit;font-style:normal;font-weight:700;letter-spacing:0;text-shadow:0 1px 2px #0015299c}
+.ref-stage .ref-tabs{left:2.7%;right:2.7%;top:34.6%;height:5.15%;gap:1.2%;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.ref-stage .ref-tabs>.ref-tab{position:relative;inset:auto;display:flex;align-items:center;justify-content:center;gap:1.25cqw;width:100%;height:100%;padding:0 1.1cqw;background:linear-gradient(180deg,#54d9ff 0%,#159cdf 10%,#0866b3 55%,#074680 100%);border:1px solid #7bdbff;border-bottom:2px solid #084278;border-radius:3.1cqw 3.1cqw 1.2cqw 1.2cqw;box-shadow:inset 0 1px 2px #fff8,0 2px 3px #001a3b8c;filter:none!important;overflow:hidden}
+.ref-stage .ref-tabs>.ref-tab.is-active{background:linear-gradient(180deg,#fff18a 0%,#ffbd32 11%,#e98a03 60%,#bf6406 100%);border-color:#ffed9a;border-bottom-color:#a75700;box-shadow:inset 0 1px 3px #fff9,0 2px 4px #51300088}
+.ref-stage .ref-tab svg{display:block;width:4.4cqw;height:4.4cqw;flex:0 0 4.4cqw;color:#f5faff;filter:drop-shadow(0 1px 1px #001b5280)}
+.ref-stage .ref-tab span{position:static;transform:none;display:block;min-width:0;font-size:3.05cqw;line-height:1.12;font-weight:700;letter-spacing:-.025em;white-space:nowrap;text-align:center;text-shadow:0 1px 1px #00263a88}
+.ref-stage .ref-cards{top:47.6%;left:2.7%;right:2.7%;height:28.1%;gap:5% 2.5%;grid-template-rows:repeat(2,minmax(0,1fr))}
+.ref-stage .ref-card:before{display:none}
+.ref-stage .ref-card-copy{position:absolute;inset:9% 4% 10% 6%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:flex-start;min-width:0}
+.ref-stage .ref-card .ref-card-copy>strong{position:static;display:block;font-size:4.2cqw;line-height:1.12;font-weight:750;letter-spacing:-.035em;max-width:100%;white-space:nowrap;overflow:visible;text-overflow:clip}
+.ref-stage .ref-card.ref-boots .ref-card-copy>strong{font-size:3.8cqw;letter-spacing:-.04em}
+.ref-stage .ref-card .ref-card-copy>i{position:static;display:block;width:39%;height:.65cqw;flex:0 0 .65cqw;margin-top:1.4cqw;max-width:none;background:linear-gradient(90deg,#fff29a,#ffc72c,transparent);clip-path:none;border-radius:1px}
+.ref-stage .ref-card-meta{display:flex;flex-direction:column;gap:.65cqw;justify-content:flex-end;flex:1;min-height:0;width:57%;padding-bottom:.35cqw}
+.ref-stage .ref-card .ref-card-meta>small,.ref-stage .ref-card .ref-card-meta>b{position:static;display:block;max-width:none;width:100%;overflow:visible;text-overflow:clip;letter-spacing:-.02em;white-space:normal;overflow-wrap:normal;word-break:normal}
+.ref-stage .ref-card .ref-card-meta>small{font-size:2.52cqw;font-weight:500;line-height:1.12;color:#f4f9ff}
+.ref-stage .ref-card .ref-card-meta>b{font-size:3.35cqw;font-weight:750;line-height:1.13;color:#fff}
+.ref-stage .ref-card.ref-staff .ref-card-meta>b{font-size:3.12cqw}
+.ref-stage .ref-card.ref-boots .ref-card-meta>b{font-size:3.18cqw}
+.ref-stage .ref-nav{inset:77.5% 3% auto 3%!important;height:15%!important;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.27fr)!important;gap:1.75%!important;justify-items:center}
+.ref-stage .ref-nav>.ref-part{width:100%!important;aspect-ratio:1 / 1;height:auto!important;max-height:100%!important;background-size:100% 100%!important;align-self:center;overflow:hidden}
+.ref-stage .ref-nav>.ref-play{aspect-ratio:169 / 160;background-size:contain!important}
+.ref-stage .ref-nav span{bottom:12%;left:3%;right:3%;font-size:3.45cqw;font-weight:750;line-height:1.15;letter-spacing:-.02em;text-shadow:0 1px 2px #132b4a}
+.ref-stage .ref-ticker{top:92.7%;height:7.3%}
+.ref-stage .ref-ticker span{left:18%;right:18%;top:45%;transform:translateY(-50%);font-size:3.15cqw;font-weight:700;letter-spacing:-.02em;line-height:1.2;text-shadow:0 1px 2px #061c30}
+.ref-stage .ref-meter b{font-size:2.5cqw;font-weight:700;letter-spacing:-.02em}
+.ref-stage .ref-name b{font-size:3.45cqw;font-weight:750}
+.ref-stage .ref-money span,.ref-stage .ref-buy span,.ref-stage .ref-rank span,.ref-stage .ref-energy span{font-weight:700;letter-spacing:-.02em}

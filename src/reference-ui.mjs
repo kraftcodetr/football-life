@@ -3,8 +3,9 @@ export function renderReference({p,screen,esc,euro,overall,rank,staff,boot,stock
  const args=d=>esc(JSON.stringify(d)), go=(id,cls,label,inside='')=>'<button type="button" class="ref-part '+cls+'" data-action="go" data-args="'+args({id})+'" aria-label="'+esc(label)+'">'+inside+'</button>';
  const pct=n=>Math.min(100,Math.max(0,Number(n)||0));
  const meter=(label,n)=>'<div class="ref-meter"><i style="width:'+pct(n)+'%"></i><b>'+esc(label)+'</b><span>'+Math.round(pct(n))+'</span></div>';
- const tab=(id,cls,label)=>go(id,'ref-tab '+cls+(id===screen?' is-active':''),label,'<span>'+esc(label)+'</span>');
- const card=(id,cls,label,caption,value)=>go(id,'ref-card '+cls,label,'<strong>'+esc(label)+'</strong><i></i><small>'+esc(caption)+'</small><b>'+esc(value)+'</b>');
+ const tabIcons={hub:'<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1.5"/><path d="m8 13 2 2 5-5M8 18h8"/>',contracts:'<path d="M14 21H5V3h11l3 3v6M15 3v4h4M8 10h7M8 14h4M14 18l1-4 5-5 3 3-5 5z"/>',sponsors:'<path d="m2 9 4-5 4 2 4-1 8 5-3 6-5 5-7-5-3-4zM7 7l4 4 3-2 5 6M8 15l4 4M11 13l5 5"/>'};
+ const tab=(id,cls,label)=>'<button type="button" class="ref-part ref-tab '+cls+(id===screen?' is-active':'')+'" data-action="go" data-args="'+args({id})+'" aria-label="'+esc(label)+'" aria-pressed="'+(id===screen)+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+tabIcons[id]+'</svg><span>'+esc(label)+'</span></button>';
+ const card=(id,cls,label,caption,value)=>go(id,'ref-card '+cls,label,'<div class="ref-card-copy"><strong>'+esc(label)+'</strong><i aria-hidden="true"></i><div class="ref-card-meta"><small>'+esc(caption)+'</small><b>'+esc(value)+'</b></div></div>');
  return '<section class="ref-stage" aria-label="Kariyer merkezi"><div class="ref-player-art" aria-hidden="true"></div>'+
  go('menu','ref-home','Ana menü')+go('store','ref-buy','Satın al','<span>SATIN AL</span>')+go('finance','ref-money','Bütçe','<span>'+esc(euro(p.money))+'</span>')+go('tutorial','ref-help','Yardım')+
  go('more','ref-logo','Tüm kariyer özellikleri')+
