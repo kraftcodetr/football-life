@@ -257,3 +257,24 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 .ref-premium179 .p179-detail{position:absolute;left:3.2%;right:3.2%;top:45.5%;bottom:20.6%;z-index:3;overflow:auto;overscroll-behavior:contain;padding:2.6cqw;border:1px solid #c6a04a;border-radius:2.2cqw;background:linear-gradient(155deg,#163b61,#071c35);box-shadow:0 2px 8px #0006;font-size:3.2cqw;line-height:1.35}
 .ref-premium179 .p179-detail .panel,.ref-premium179 .p179-detail .entry{background:linear-gradient(#163d62,#0b2845)!important;border:1px solid #6083a6!important;border-radius:1.3cqw}
 .ref-premium179 .p179-detail .btn{background:linear-gradient(#1d6aa0,#12395c)!important;border:1px solid #c7a044!important}
+
+/* 1.8.0 — approved league screen; same exact home navigation artwork. */
+.ref-stage.ref-premium179.ref-league180{background:#071f40 url('../assets/reference/league180/scene.webp') center/100% 100% no-repeat}
+.ref-league180 .l180-money{font-size:3.2cqw;letter-spacing:-.04em}
+.ref-league180 .l180-card{border-radius:3cqw}
+.ref-league180 .l180-card img{object-fit:fill}
+.ref-league180 .l180-standings{position:absolute;z-index:3;box-sizing:border-box;padding:1.25cqw 2.3cqw 1.55cqw;display:flex;flex-direction:column;gap:1.15cqw;min-height:0;border:0.28cqw solid #eac16b;border-radius:3cqw;background:linear-gradient(145deg,#0b2849,#04182f 58%,#0c2e53);box-shadow:inset 0 0 .5cqw #95d4ff,0 .4cqw .65cqw #0008}
+.ref-league180 .l180-standings h2{flex:none;font-family:inherit;font-size:3.55cqw!important;font-weight:800!important;font-style:italic;line-height:1.12;color:#ffdb74!important;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0!important;padding:0 .95cqw!important;border:0!important;background:none!important;text-shadow:0 .2cqw .35cqw #000}
+.ref-league180 .l180-table-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c9a45b #071c35;border-radius:.9cqw}
+.ref-league180 .l180-table-scroll table{width:100%!important;min-width:0!important;max-width:none!important;table-layout:fixed;border-collapse:separate!important;border-spacing:0!important;margin:0!important;background:none!important;font:inherit;font-size:2.45cqw!important;line-height:1!important;color:#f7fbff!important}
+.ref-league180 .l180-table-scroll th,.ref-league180 .l180-table-scroll td{box-sizing:border-box;border:0!important;padding:0 .42cqw!important;height:4.1cqw!important;white-space:nowrap;text-align:center;font-weight:750!important;font-style:normal;text-shadow:0 .16cqw .25cqw #0009;vertical-align:middle}
+.ref-league180 .l180-table-scroll th{position:sticky;top:0;z-index:2;color:#08213c!important;background:linear-gradient(#d5eafa,#80b4d5)!important;text-shadow:none;font-size:2.7cqw!important;font-style:italic;font-weight:850!important}
+.ref-league180 .l180-table-scroll th:nth-child(2){text-align:left;padding-left:.9cqw!important}
+.ref-league180 .l180-table-scroll tbody tr:nth-child(odd) td{background:#061a33!important}
+.ref-league180 .l180-table-scroll tbody tr:nth-child(even) td{background:#12365b!important}
+.ref-league180 .l180-table-scroll tbody .l180-mine td{background:linear-gradient(#166c0b,#105000)!important;color:#fff!important;border-top:.1cqw solid #8acf32!important;border-bottom:.1cqw solid #8acf32!important}
+.ref-league180 .l180-table-scroll td:last-child{font-weight:850!important}
+.ref-league180 .l180-club{display:flex;align-items:center;gap:1.35cqw;min-width:0;text-align:left}
+.ref-league180 .l180-club>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ref-league180 .l180-crest{display:block;flex:none;width:3.3cqw;height:3.4cqw;object-fit:contain}
+.ref-league180 .l180-crest-text{display:grid;place-items:center;border:1px solid #d9b359;border-radius:.55cqw .55cqw 1.1cqw 1.1cqw;background:#14395e;font-size:1.6cqw;font-weight:800;color:#fff0ad}
