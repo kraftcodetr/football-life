@@ -132,3 +132,46 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 .ref-stage .ref-banner::before,.ref-stage .ref-banner::after{display:none!important}
 .ref-stage .ref-banner-img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;pointer-events:none;user-select:none;image-rendering:auto}
 .ref-stage .ref-banner:focus-visible{outline:2px solid #fff1a0;outline-offset:1px;border-radius:3cqw}
+
+/* 1.7.5: high-resolution gold-framed header, live values, unchanged lower banners. */
+.shell.yk-reference #content{overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none;overscroll-behavior:contain}
+.shell.yk-reference #content::-webkit-scrollbar{display:none}
+.ref-stage.ref-stage-upper175{position:relative;inset:auto;width:100%;height:auto;min-height:100%;overflow:hidden;container-type:inline-size;background:#07283b url('../assets/reference/background.webp') center bottom/100% auto no-repeat;padding:0;display:flex;flex-direction:column}
+.ref-stage-upper175 .ref-upper{position:relative;width:100%;aspect-ratio:1122/1036;background:url('../assets/reference/upper175/hero.webp') center/100% 100% no-repeat;flex:none;isolation:isolate}
+.ref-stage-upper175 .upper-control{position:absolute!important;display:block!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:none;box-shadow:none!important;transform:none!important;text-shadow:0 1px 2px #001024,0 2px 3px #0009;color:white;font-weight:800;font-style:normal;overflow:visible}
+.ref-stage-upper175 .upper-control:focus-visible{outline:2px solid #fff8b8;outline-offset:-2px;border-radius:2cqw}
+.ref-stage-upper175 .upper-home{left:4.2781%;top:5.4054%;width:13.0125%;height:13.5135%}
+.ref-stage-upper175 .upper-buy{left:21.2121%;top:8.1081%;width:31.5508%;height:8.3012%}
+.ref-stage-upper175 .upper-money{left:54.5455%;top:8.1081%;width:24.7772%;height:8.4942%}
+.ref-stage-upper175 .upper-help{left:83.7790%;top:6.1776%;width:11.4082%;height:12.3552%}
+.ref-stage-upper175 .upper-logo{left:40.6417%;top:18.9189%;width:42.4242%;height:40.5405%}
+.ref-stage-upper175 .upper-player{left:1.2478%;top:26.4479%;width:40.9982%;height:50.9653%}
+.ref-stage-upper175 .upper-name{left:38.1462%;top:62.9344%;width:57.0410%;height:9.6525%}
+.ref-stage-upper175 .upper-rank{left:21.0339%;top:75.4826%;width:35.1159%;height:11.0039%}
+.ref-stage-upper175 .upper-energy{left:60.0713%;top:75.4826%;width:33.8681%;height:10.8108%}
+.ref-stage-upper175 .upper-status{left:4.9911%;top:88.4170%;width:32.0856%;height:10.0386%}
+.ref-stage-upper175 .upper-contract{left:37.0766%;top:88.6100%;width:26.9162%;height:9.8456%}
+.ref-stage-upper175 .upper-sponsor{left:63.9929%;top:88.6100%;width:30.6595%;height:9.8456%}
+.ref-stage-upper175 .upper-status{background-image:url('../assets/reference/upper175/hero.webp');background-size:311.6666666666667% 996.1538461538462%;background-position:7.349081364829396% 98.28326180257511%;background-repeat:no-repeat;border-radius:2cqw}
+.ref-stage-upper175 .upper-contract{background-image:url('../assets/reference/upper175/hero.webp');background-size:371.52317880794703% 1015.6862745098039%;background-position:50.73170731707317% 98.28693790149893%;background-repeat:no-repeat;border-radius:2cqw}
+.ref-stage-upper175 .upper-sponsor{background-image:url('../assets/reference/upper175/hero.webp');background-size:326.16279069767444% 1015.6862745098039%;background-position:92.2879177377892% 98.28693790149893%;background-repeat:no-repeat;border-radius:2cqw}
+
+.ref-stage-upper175 .upper-status:not(.is-active){filter:hue-rotate(170deg) saturate(1.06)}
+.ref-stage-upper175 .upper-contract.is-active,.ref-stage-upper175 .upper-sponsor.is-active{filter:hue-rotate(176deg) saturate(1.35) brightness(1.14)}
+.ref-stage-upper175 .upper-money strong{position:absolute;left:28%;right:4%;top:50%;transform:translateY(-50%);font-size:3.6cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ref-stage-upper175 .upper-name strong{position:absolute;left:7%;width:59%;top:50%;transform:translateY(-50%);font-size:4.7cqw;line-height:1.12;letter-spacing:-.035em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:italic}
+.ref-stage-upper175 .upper-name span{position:absolute;left:71%;right:5%;top:50%;transform:translateY(-50%);font-size:4.4cqw;text-align:center;white-space:nowrap}
+.ref-stage-upper175 .upper-rank strong{position:absolute;left:12%;width:19%;top:49%;transform:translateY(-50%);font-size:5.25cqw;color:#452400;text-shadow:0 1px #fff5;text-align:center}
+.ref-stage-upper175 .upper-energy strong{position:absolute;left:67%;right:5%;top:15%;font-size:3.2cqw;text-align:center;line-height:1.1;white-space:nowrap}
+.ref-stage-upper175 .upper-energy-track{position:absolute;left:28.3%;right:6.4%;top:56.3%;height:22%;border-radius:4cqw;overflow:hidden;background:linear-gradient(#051625,#24415b);box-shadow:inset 0 1px 2px #0009}
+.ref-stage-upper175 .upper-energy-track i,.ref-stage-upper175 .upper-meter-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(#d8ff6d,#74df0b 45%,#45a100);box-shadow:inset 0 1px 1px #f8ffb4}
+.ref-stage-upper175 .upper-meters{position:relative;width:100%;aspect-ratio:1122/366;flex:none;background:url('../assets/reference/upper175/meters.webp') center/100% 100% no-repeat}
+.ref-stage-upper175 .upper-meter{position:absolute;top:6%;height:70%;width:29.1%;text-align:center;color:#fff}
+.ref-stage-upper175 .upper-skill{left:5%}.ref-stage-upper175 .upper-mood{left:35.6%}.ref-stage-upper175 .upper-luxury{left:65.3%}
+.ref-stage-upper175 .upper-meter strong{position:absolute;top:49.5%;left:0;right:0;font-size:4.85cqw;line-height:1.08;font-weight:800;text-shadow:0 2px 3px #001326}
+.ref-stage-upper175 .upper-meter-track{position:absolute;left:7.6%;right:7.6%;top:83.1%;height:11.7%;border-radius:3cqw;overflow:hidden;background:linear-gradient(#051724,#29465d)}
+.ref-stage-upper175 .upper-meter-track i{background:linear-gradient(#fff6a1,#ffd31a 48%,#e8a000);box-shadow:inset 0 1px 1px #fffbd0}
+.ref-stage.ref-stage-upper175 .ref-cards{position:relative;inset:auto;top:auto;left:auto;right:auto;width:94.6%;height:50cqw;flex:none;margin:2.5cqw 2.7% 0;gap:5% 2.5%}
+.ref-stage.ref-stage-upper175 .ref-detail{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;width:94%;min-height:40cqw;max-height:84cqw;margin:2cqw 3% 0;padding:3%;box-sizing:border-box;flex:none}
+.ref-stage.ref-stage-upper175 .ref-nav{position:relative!important;inset:auto!important;width:94%!important;height:26.67cqw!important;flex:none;margin:2.5cqw 3% 0!important}
+.ref-stage.ref-stage-upper175 .ref-ticker{position:relative;inset:auto;top:auto;width:100%;height:12.98cqw;flex:none}
