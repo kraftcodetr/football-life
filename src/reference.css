@@ -4,7 +4,7 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 .shell.yk-reference>#head,.shell.yk-reference>#nav,.shell.yk-reference #title{display:none!important}
 .shell.yk-classic.yk-reference:not(.yk-menu)>.page,.shell.yk-reference #content{position:absolute!important;inset:0!important;margin:0!important;padding:0!important;width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important}
 .shell.yk-reference #notice:not([hidden]){position:absolute;top:39%;left:4%;right:4%;z-index:30;background:#611b16e8;border:1px solid #ffd578;border-radius:8px;padding:10px;color:#fff}
-.ref-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;background:#061a38 url('../assets/reference/background177.webp') center/100% 100% no-repeat;font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif;color:#fff;font-weight:800;font-style:italic;text-shadow:0 .35cqw .5cqw #000,0 .1cqw .15cqw #000}
+.ref-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;background:#061a38 url('../assets/reference/background178.webp') center/100% 100% no-repeat;font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif;color:#fff;font-weight:800;font-style:italic;text-shadow:0 .35cqw .5cqw #000,0 .1cqw .15cqw #000}
 .ref-stage button{appearance:none;cursor:pointer;margin:0;padding:0;border:0;background-color:transparent;color:inherit;font:inherit;text-shadow:inherit;box-shadow:none;min-height:0;min-width:0}
 .ref-stage button:focus-visible{outline:2px solid #fff8ae;outline-offset:2px}.ref-stage button:active{filter:brightness(1.17)}
 .ref-part{position:absolute;background-repeat:no-repeat;background-position:center;background-size:100% 100%;display:block}
@@ -136,7 +136,7 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 /* 1.7.5: high-resolution gold-framed header, live values, unchanged lower banners. */
 .shell.yk-reference #content{overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none;overscroll-behavior:contain}
 .shell.yk-reference #content::-webkit-scrollbar{display:none}
-.ref-stage.ref-stage-upper175{position:relative;inset:auto;width:100%;height:auto;min-height:100%;overflow:hidden;container-type:inline-size;background:#07283b url('../assets/reference/background177.webp') center bottom/100% auto no-repeat;padding:0;display:flex;flex-direction:column}
+.ref-stage.ref-stage-upper175{position:relative;inset:auto;width:100%;height:auto;min-height:100%;overflow:hidden;container-type:inline-size;background:#07283b url('../assets/reference/background178.webp') center bottom/100% auto no-repeat;padding:0;display:flex;flex-direction:column}
 .ref-stage-upper175 .ref-upper{position:relative;width:100%;aspect-ratio:1122/1036;background:url('../assets/reference/upper175/hero.webp') center/100% 100% no-repeat;flex:none;isolation:isolate}
 .ref-stage-upper175 .upper-control{position:absolute!important;display:block!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background-color:transparent!important;background-image:none;box-shadow:none!important;transform:none!important;text-shadow:0 1px 2px #001024,0 2px 3px #0009;color:white;font-weight:800;font-style:normal;overflow:visible}
 .ref-stage-upper175 .upper-control:focus-visible{outline:2px solid #fff8b8;outline-offset:-2px;border-radius:2cqw}
@@ -229,5 +229,5 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 }
 .ref-stage-lower176 .lower-footer176 img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
 
-/* 1.7.7: supplied original neon stadium; one continuous backdrop behind the career controls. */
-.ref-stage.ref-stage-upper175.ref-stage-lower176{background-image:url('../assets/reference/background177.webp');background-position:center bottom;background-size:cover;background-repeat:no-repeat}
+/* 1.7.8: exact supplied WebP, full frame behind the career controls. */
+.ref-stage.ref-stage-upper175.ref-stage-lower176{background-image:url('../assets/reference/background178.webp');background-position:center center;background-size:100% 100%;background-repeat:no-repeat}
