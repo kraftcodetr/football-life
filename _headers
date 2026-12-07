@@ -1,0 +1,16 @@
+/src/*.css
+  Cache-Control: no-cache, must-revalidate
+/src/*.mjs
+  Cache-Control: no-cache, must-revalidate
+/sw.js
+  Cache-Control: no-cache, must-revalidate
+/
+  Cache-Control: no-cache, must-revalidate
+/index.html
+  Cache-Control: no-cache, must-revalidate
+/oyna.html
+  Cache-Control: no-cache, must-revalidate
+/guncelle.html
+  Cache-Control: no-cache, must-revalidate
+/kurtar.html
+  Cache-Control: no-cache, must-revalidate
