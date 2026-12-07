@@ -285,3 +285,17 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 .ref-league180 .l181-original{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;max-width:none;max-height:none}
 .ref-league180 .l181-atlas>.l181-hotspot{position:absolute;touch-action:pan-y;min-width:0!important;min-height:0!important;border-radius:2cqw;background:none!important}
 .ref-league180 .l181-atlas>.l181-hotspot:active{background:#ffffff16!important;filter:none}
+
+/* 1.8.3 — league only: natural document flow; no nested scrolling or cropped atlas. */
+html:has(.yk-league-flow),body:has(.yk-league-flow){height:auto!important;min-height:100dvh;overflow-x:hidden!important;overflow-y:visible!important;scrollbar-width:none!important}
+html:has(.yk-league-flow)::-webkit-scrollbar,body:has(.yk-league-flow)::-webkit-scrollbar{display:none}
+.shell.yk-classic.yk-reference.yk-league-flow:not(.yk-menu){height:auto!important;min-height:100dvh!important;overflow:visible!important}
+.shell.yk-classic.yk-reference.yk-league-flow:not(.yk-menu)>.page,.shell.yk-reference.yk-league-flow #content{position:relative!important;inset:auto!important;height:auto!important;min-height:0!important;overflow:visible!important}
+.ref-stage.ref-premium179.ref-league180{position:relative;inset:auto;transform:none;aspect-ratio:auto;min-height:100dvh;overflow:visible;display:flex;flex-direction:column;padding:0;gap:1.05cqw}
+.ref-league180 .l183-header{position:relative;width:100%;aspect-ratio:928/216;flex:none}
+.ref-league180 .l180-standings{position:relative;inset:auto;width:90.086%;height:auto;min-height:45.69cqw;margin:0 auto;flex:none}
+.ref-league180 .l180-table-scroll{overflow:visible;flex:none;min-height:0}
+.ref-league180 .l180-table-scroll th{position:static}
+.ref-league180 .l181-menu{position:relative;inset:auto;width:92.457%;height:auto;margin:0 auto;overflow:visible;overscroll-behavior:auto;touch-action:pan-y;scrollbar-width:none;flex:none}
+.ref-league180 .l181-atlas{height:auto;aspect-ratio:1199/1312}
+.ref-league180 .l183-nav{position:relative;width:100%;aspect-ratio:928/244;flex:none}
