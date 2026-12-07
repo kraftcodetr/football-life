@@ -278,3 +278,10 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 .ref-league180 .l180-club>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ref-league180 .l180-crest{display:block;flex:none;width:3.3cqw;height:3.4cqw;object-fit:contain}
 .ref-league180 .l180-crest-text{display:grid;place-items:center;border:1px solid #d9b359;border-radius:.55cqw .55cqw 1.1cqw 1.1cqw;background:#14395e;font-size:1.6cqw;font-weight:800;color:#fff0ad}
+
+/* 1.8.1 — exact user-supplied atlas; native aspect ratio and separate accessible links. */
+.ref-league180 .l181-menu{position:absolute;z-index:4;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#c6a35a #071d36;padding:0;margin:0;background:transparent}
+.ref-league180 .l181-atlas{position:relative;width:100%;aspect-ratio:1199/1312;isolation:isolate}
+.ref-league180 .l181-original{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;max-width:none;max-height:none}
+.ref-league180 .l181-atlas>.l181-hotspot{position:absolute;touch-action:pan-y;min-width:0!important;min-height:0!important;border-radius:2cqw;background:none!important}
+.ref-league180 .l181-atlas>.l181-hotspot:active{background:#ffffff16!important;filter:none}

@@ -1,5 +1,5 @@
 import {renderReference} from './reference-ui.mjs?v=179';
-import {renderLeague180} from './league-ui.mjs?v=180';
+import {renderLeague180} from './league-ui.mjs?v=181';
 import {renderCareerHub} from './career-hub.mjs';
 import {chanceLabels,passKinds,runKinds,liveRating} from './match-engine.mjs';
 import {art,artwork} from './visual-pages.mjs';
@@ -8,7 +8,7 @@ import {renderTitleMenu,preloadTitleMenu,routeIcon,sprite} from './title-menu.mj
 import {economyInit,clubStrength,legacyScore} from './club-economy.mjs';
 import {identityInit,personalities,hairstyles,skinColors,rivalFor,captainEligible,nationalCaptainEligible,pressQuestion,pressChoices,facilities} from './identity.mjs';
 import {conditions,getClimate,venues,environmentParams} from './environment.mjs';
-async function checkOffline(){const el=$('offlineState');if(!el)return;try{if(typeof navigator==='undefined'||!navigator.serviceWorker||typeof caches==='undefined'){el.textContent='Bu tarayıcı çevrimdışı kurulumu desteklemiyor.';return}const registration=await navigator.serviceWorker.getRegistration();const cache=await caches.open('football-life-v180-league');const manifest=await cache.match(new URL('./offline-ready.json',location.href));el.textContent=registration?.active&&manifest?'Bu sürümün dosyaları önbellekte. Çevrimdışı açmayı deneyebilirsin.':'Kurulum henüz tamamlanmadı. İnternet açıkken oyunu yeniden yükle.'}catch{el.textContent='Önbellek durumu doğrulanamadı.'}}
+async function checkOffline(){const el=$('offlineState');if(!el)return;try{if(typeof navigator==='undefined'||!navigator.serviceWorker||typeof caches==='undefined'){el.textContent='Bu tarayıcı çevrimdışı kurulumu desteklemiyor.';return}const registration=await navigator.serviceWorker.getRegistration();const cache=await caches.open('football-life-v181-atlas');const manifest=await cache.match(new URL('./offline-ready.json',location.href));el.textContent=registration?.active&&manifest?'Bu sürümün dosyaları önbellekte. Çevrimdışı açmayı deneyebilirsin.':'Kurulum henüz tamamlanmadı. İnternet açıkken oyunu yeniden yükle.'}catch{el.textContent='Önbellek durumu doğrulanamadı.'}}
 import {skills,coachStyles,ambitionInit,targetRows} from './ambition.mjs';
 import {leagues,leagueId,leagueInfo,leagueClubs,youthList} from './pyramid.mjs';
 import {configs,trainingInit,fieldDrills} from './training-engine.mjs';
