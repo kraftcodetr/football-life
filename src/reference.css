@@ -20,10 +20,10 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 .ref-name b{position:absolute;left:4%;width:67%;top:23%;font-size:3.7cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ref-name span{position:absolute;right:5%;top:20%;font-size:4cqw}
 .ref-rank{left:37.8%;top:27.7%;width:28.8%;height:5.1%;background-image:var(--yk-ref-rank)}
-.ref-rank b{position:absolute;left:11%;top:27%;min-width:8%;background:#edbb35;color:#382006;text-shadow:0 1px #fff6;font-size:3.9cqw;font-style:normal;line-height:1.1}
+.ref-rank b{position:absolute;left:13%;top:27%;min-width:8%;background:#edbb35;color:#382006;text-shadow:0 1px #fff6;font-size:3.9cqw;font-style:normal;line-height:1.1}
 .ref-rank span{position:absolute;left:35%;right:3%;top:36%;font-size:2.7cqw;white-space:nowrap}
 .ref-energy{left:68.2%;top:28.1%;width:28.7%;height:4.9%;background-image:var(--yk-ref-energy);overflow:hidden}
-.ref-energy i{position:absolute;left:25%;top:24%;height:52%;background:var(--yk-ref-green) left center/100% 100% no-repeat;border-radius:1px 3px 3px 1px}
+.ref-energy i{position:absolute;left:30%;top:24%;height:52%;background:var(--yk-ref-green) left center / 100% 100% no-repeat;border-radius:36px 21px 9px 0px}
 .ref-energy span{position:absolute;left:29%;right:3%;top:29%;font-size:2.7cqw;white-space:nowrap}.ref-energy small{font-size:2cqw}
 .ref-tabs{position:absolute;left:1%;right:2%;top:34.4%;height:5.6%;display:grid;grid-template-columns:1.03fr 1fr 1.03fr;gap:0;z-index:3}
 .ref-tabs .ref-tab{position:relative;width:100%;height:100%;background-size:100% 100%;filter:brightness(.94)}
@@ -61,7 +61,7 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 .ref-stage .ref-home,.ref-stage .ref-help,.ref-stage .ref-logo{background-size:contain}
 .ref-stage .ref-player-art{background-size:100% auto;background-position:left bottom}
 .ref-stage .ref-name b,.ref-stage .ref-name span,.ref-stage .ref-money span,.ref-stage .ref-buy span,.ref-stage .ref-energy span,.ref-stage .ref-rank span{top:50%;transform:translateY(-50%);line-height:1.08}
-.ref-stage .ref-name b{font-size:3.55cqw;font-weight:700;left:5%;width:65%}.ref-stage .ref-name span{font-size:3.7cqw;right:4%}
+.ref-stage .ref-name b{font-size:3.55cqw;font-weight:700;left:5%;width:65%}.ref-stage .ref-name span{font-size:3.7cqw;right:10%}
 .ref-stage .ref-money span{font-size:3.05cqw}.ref-stage .ref-buy span{font-size:2.65cqw}.ref-stage .ref-rank span,.ref-stage .ref-energy span{font-size:2.65cqw}
 .ref-stage .ref-tabs{left:1%;right:1%;gap:.5%;grid-template-columns:repeat(3,minmax(0,1fr))}
 .ref-stage .ref-tab span{left:40%;right:2%;top:50%;transform:translateY(-48%);font-size:3.05cqw;font-weight:700;line-height:1;white-space:nowrap;letter-spacing:-.025em;text-align:left}
@@ -103,11 +103,11 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 .ref-stage .ref-tab span{position:static;transform:none;display:block;min-width:0;font-size:3.05cqw;line-height:1.12;font-weight:700;letter-spacing:-.025em;white-space:nowrap;text-align:center;text-shadow:0 1px 1px #00263a88}
 .ref-stage .ref-cards{top:47.6%;left:2.7%;right:2.7%;height:28.1%;gap:5% 2.5%;grid-template-rows:repeat(2,minmax(0,1fr))}
 .ref-stage .ref-card:before{display:none}
-.ref-stage .ref-card-copy{position:absolute;inset:9% 4% 10% 6%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:flex-start;min-width:0}
+.ref-stage .ref-card-copy{position:absolute;inset:20% 5% 10% 9%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:flex-start;min-width:0}
 .ref-stage .ref-card .ref-card-copy>strong{position:static;display:block;font-size:4.2cqw;line-height:1.12;font-weight:750;letter-spacing:-.035em;max-width:100%;white-space:nowrap;overflow:visible;text-overflow:clip}
 .ref-stage .ref-card.ref-boots .ref-card-copy>strong{font-size:3.8cqw;letter-spacing:-.04em}
 .ref-stage .ref-card .ref-card-copy>i{position:static;display:block;width:39%;height:.65cqw;flex:0 0 .65cqw;margin-top:1.4cqw;max-width:none;background:linear-gradient(90deg,#fff29a,#ffc72c,transparent);clip-path:none;border-radius:1px}
-.ref-stage .ref-card-meta{display:flex;flex-direction:column;gap:.65cqw;justify-content:flex-end;flex:1;min-height:0;width:57%;padding-bottom:.35cqw}
+.ref-stage .ref-card-meta{display:flex;flex-direction:column;gap:0;justify-content:flex-end;flex:none;min-height:0;width:57%;padding-bottom:.35cqw}
 .ref-stage .ref-card .ref-card-meta>small,.ref-stage .ref-card .ref-card-meta>b{position:static;display:block;max-width:none;width:100%;overflow:visible;text-overflow:clip;letter-spacing:-.02em;white-space:normal;overflow-wrap:normal;word-break:normal}
 .ref-stage .ref-card .ref-card-meta>small{font-size:2.52cqw;font-weight:500;line-height:1.12;color:#f4f9ff}
 .ref-stage .ref-card .ref-card-meta>b{font-size:3.35cqw;font-weight:750;line-height:1.13;color:#fff}
@@ -116,7 +116,7 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 .ref-stage .ref-nav{inset:77.5% 3% auto 3%!important;height:15%!important;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.27fr)!important;gap:1.75%!important;justify-items:center}
 .ref-stage .ref-nav>.ref-part{width:100%!important;aspect-ratio:1 / 1;height:auto!important;max-height:100%!important;background-size:100% 100%!important;align-self:center;overflow:hidden}
 .ref-stage .ref-nav>.ref-play{aspect-ratio:169 / 160;background-size:contain!important}
-.ref-stage .ref-nav span{bottom:12%;left:3%;right:3%;font-size:3.45cqw;font-weight:750;line-height:1.15;letter-spacing:-.02em;text-shadow:0 1px 2px #132b4a}
+.ref-stage .ref-nav span{bottom:15%;left:3%;right:3%;font-size:3.45cqw;font-weight:750;line-height:1.15;letter-spacing:-.02em;text-shadow:0 1px 2px #132b4a}
 .ref-stage .ref-ticker{top:92.7%;height:7.3%}
 .ref-stage .ref-ticker span{left:18%;right:18%;top:45%;transform:translateY(-50%);font-size:3.15cqw;font-weight:700;letter-spacing:-.02em;line-height:1.2;text-shadow:0 1px 2px #061c30}
 .ref-stage .ref-meter b{font-size:2.5cqw;font-weight:700;letter-spacing:-.02em}
