@@ -169,7 +169,7 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 .ref-stage-upper175 .upper-meter{position:absolute;top:6%;height:70%;width:29.1%;text-align:center;color:#fff}
 .ref-stage-upper175 .upper-skill{left:5%}.ref-stage-upper175 .upper-mood{left:35.6%}.ref-stage-upper175 .upper-luxury{left:65.3%}
 .ref-stage-upper175 .upper-meter strong{position:absolute;top:49.5%;left:0;right:0;font-size:4.85cqw;line-height:1.08;font-weight:800;text-shadow:0 2px 3px #001326}
-.ref-stage-upper175 .upper-meter-track{position:absolute;left:7.6%;right:7.6%;top:83.1%;height:11.7%;border-radius:3cqw;overflow:hidden;background:linear-gradient(#051724,#29465d)}
+.ref-stage-upper175 .upper-meter-track{position:absolute;left:7.6%;right:7.6%;top:74.5%;height:11.7%;border-radius:3cqw;overflow:hidden;background:linear-gradient(#051724,#29465d)}
 .ref-stage-upper175 .upper-meter-track i{background:linear-gradient(#fff6a1,#ffd31a 48%,#e8a000);box-shadow:inset 0 1px 1px #fffbd0}
 .ref-stage.ref-stage-upper175 .ref-cards{position:relative;inset:auto;top:auto;left:auto;right:auto;width:94.6%;height:50cqw;flex:none;margin:2.5cqw 2.7% 0;gap:5% 2.5%}
 .ref-stage.ref-stage-upper175 .ref-detail{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;width:94%;min-height:40cqw;max-height:84cqw;margin:2cqw 3% 0;padding:3%;box-sizing:border-box;flex:none}
