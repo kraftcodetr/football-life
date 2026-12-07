@@ -175,3 +175,56 @@ body:has(.yk-reference){margin:0!important;padding:0!important;background:#06182
 .ref-stage.ref-stage-upper175 .ref-detail{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;width:94%;min-height:40cqw;max-height:84cqw;margin:2cqw 3% 0;padding:3%;box-sizing:border-box;flex:none}
 .ref-stage.ref-stage-upper175 .ref-nav{position:relative!important;inset:auto!important;width:94%!important;height:26.67cqw!important;flex:none;margin:2.5cqw 3% 0!important}
 .ref-stage.ref-stage-upper175 .ref-ticker{position:relative;inset:auto;top:auto;width:100%;height:12.98cqw;flex:none}
+
+/* 1.7.6: individually rendered transparent lower sprites. Upper 175 is untouched. */
+.ref-stage.ref-stage-lower176 .upper-meters{
+ position:relative;width:94.8%;aspect-ratio:auto;height:auto;margin:1.8cqw 2.6% 0;
+ padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5cqw;
+ background:none;flex:none;align-items:end;
+}
+.ref-stage-lower176 .upper-meter{
+ position:relative;inset:auto;width:100%;height:auto;aspect-ratio:292/196;
+ background-position:center;background-repeat:no-repeat;background-size:100% 100%;
+ color:white;isolation:isolate;overflow:visible;
+}
+.ref-stage-lower176 .upper-skill{background-image:url('../assets/reference/lower176/yetenek.webp')}
+.ref-stage-lower176 .upper-mood{background-image:url('../assets/reference/lower176/mutluluk.webp')}
+.ref-stage-lower176 .upper-luxury{background-image:url('../assets/reference/lower176/luks.webp')}
+.ref-stage-lower176 .upper-meter strong{
+ position:absolute;top:51%;height:21%;left:8%;right:8%;display:flex;align-items:center;justify-content:center;
+ font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:850;font-style:normal;
+ font-size:4.15cqw;line-height:1;letter-spacing:-.025em;text-shadow:0 .25cqw .45cqw #000c;
+}
+.ref-stage-lower176 .upper-meter-track{position:absolute;left:10.35%;right:9.55%;top:75.05%;height:9.6%;border-radius:4cqw;overflow:hidden;background:linear-gradient(#061525,#23475c);box-shadow:inset 0 .2cqw .25cqw #000b}
+.ref-stage-lower176 .upper-meter-track i{height:100%;display:block;border-radius:inherit;background:linear-gradient(180deg,#fff5ad 0%,#ffdb36 32%,#ffbb0b 77%,#e98e00 100%);box-shadow:inset 0 1px 1px #fff8}
+.ref-stage-lower176 .upper-mood .upper-meter-track{left:10%;right:10%}
+.ref-stage-lower176 .upper-luxury .upper-meter-track{left:9.8%;right:10.1%;top:76.1%;height:9.35%}
+.ref-stage.ref-stage-lower176 .ref-cards{
+ position:relative;inset:auto;width:96%;height:auto;flex:none;
+ margin:2.1cqw 2% 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;
+ gap:1.35cqw 1.5cqw;align-items:center;justify-items:stretch;
+}
+.ref-stage.ref-stage-lower176 .ref-cards>.ref-banner{
+ position:relative;inset:auto;width:100%;height:auto;aspect-ratio:2.92;
+ margin:0!important;overflow:visible;background:none!important;
+}
+.ref-stage-lower176 .ref-banner-img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;filter:none;image-rendering:auto}
+.ref-stage-lower176 .lower-nav176{
+ position:relative;display:block;width:98.5%;aspect-ratio:927/244;flex:none;
+ margin:1.1cqw .75% 0;isolation:isolate;
+}
+.ref-stage-lower176 .lower-nav176>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.ref-stage-lower176 .lower-nav176>.lower-hit{
+ position:absolute!important;top:23%;height:68%;border-radius:3cqw;z-index:2;outline-offset:-2px;
+ background:none!important;border:0!important;transform:none!important;box-shadow:none!important;
+}
+.ref-stage-lower176 .lower-nav176>.lower-league{left:1%;width:18%}
+.ref-stage-lower176 .lower-nav176>.lower-training{left:19%;width:15%}
+.ref-stage-lower176 .lower-nav176>.lower-play{left:34%;width:40%;top:0;height:100%;border-radius:48%}
+.ref-stage-lower176 .lower-nav176>.lower-life{left:74%;width:25%}
+.ref-stage-lower176 .lower-nav176>.lower-hit:active{background:#fff2!important}
+.ref-stage-lower176 .lower-footer176{
+ position:relative;display:block;flex:none;width:100%;height:auto;aspect-ratio:941/123;
+ padding:0!important;margin:.8cqw 0 0!important;border:0!important;box-shadow:none!important;background:none!important;
+}
+.ref-stage-lower176 .lower-footer176 img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
