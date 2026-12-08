@@ -1,16 +1,19 @@
 /src/*.css
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: no-store, max-age=0
 /src/*.mjs
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: no-store, max-age=0
 /sw.js
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: no-store, max-age=0
 /
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: no-store, max-age=0
 /index.html
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: no-store, max-age=0
 /oyna.html
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: no-store, max-age=0
 /guncelle.html
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: no-store, max-age=0
 /kurtar.html
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: no-store, max-age=0
+
+/assets/*
+  Cache-Control: no-store, max-age=0
