@@ -299,3 +299,7 @@ html:has(.yk-league-flow)::-webkit-scrollbar,body:has(.yk-league-flow)::-webkit-
 .ref-league180 .l181-menu{position:relative;inset:auto;width:92.457%;height:auto;margin:0 auto;overflow:visible;overscroll-behavior:auto;touch-action:pan-y;scrollbar-width:none;flex:none}
 .ref-league180 .l181-atlas{height:auto;aspect-ratio:1199/1312}
 .ref-league180 .l183-nav{position:relative;width:100%;aspect-ratio:928/244;flex:none}
+
+/* Live labels and mood indicator on existing premium artwork. */
+.ref-premium179 .p179-value.rank-label,.ref-premium179 .p179-value.energy-label{font-size:2.55cqw;letter-spacing:0;color:#fff}
+.ref-premium179 .p179-value.mood-face{font-size:5.2cqw;line-height:1;text-shadow:none;letter-spacing:0;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
