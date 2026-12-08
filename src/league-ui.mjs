@@ -12,7 +12,7 @@ export function renderLeague180({p,esc,euro,leagueName,year,rows,table,next}){
  const hit=(id,label,box,inside='',cls='',h=216,offset=0)=>'<button type="button" class="p179-hit l180-hit '+cls+'" style="'+place(box,h,offset)+'" data-action="go" data-args="'+args(id)+'" aria-label="'+esc(label)+'">'+inside+'</button>';
  const img=key=>'<img src="'+ART+key+'.webp" alt="" draggable="false">';
  const safe=n=>Number.isFinite(Number(n))?Number(n):0;
- const badge=x=>crests[x.name]?'<img class="l180-crest" src="'+ART+'crest-'+crests[x.name]+'.webp" alt="" draggable="false">':'<span class="l180-crest l180-crest-text" aria-hidden="true">'+esc(String(x.name||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())+'</span>';
+ const badge=x=>/^(north1|anatolia[12])-[0-7]$/.test(x.id)?'<img class="l180-crest" src="'+ART+'crest-'+x.id+'.svg" alt="" draggable="false">':crests[x.name]?'<img class="l180-crest" src="'+ART+'crest-'+crests[x.name]+'.webp" alt="" draggable="false">':'<span class="l180-crest l180-crest-text" aria-hidden="true">'+esc(String(x.name||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())+'</span>';
  const standings=rows.map((x,i)=>{const t=table[x.id]||{};return '<tr class="'+(x.id===p.club?'l180-mine':'')+'"><td>'+(i+1)+'</td><td><span class="l180-club">'+badge(x)+'<span>'+esc(x.name)+'</span></span></td><td>'+safe(t.p)+'</td><td>'+safe(t.w)+'</td><td>'+safe(t.d)+'</td><td>'+safe(t.l)+'</td><td>'+(safe(t.gf)-safe(t.ga))+'</td><td>'+safe(t.pts)+'</td></tr>'}).join('');
  return '<section class="ref-stage ref-premium179 ref-league180" aria-label="Lig puan durumu"><div class="l183-header">'+
  art(ART+'header.webp',[0,0,928,138])+art(ART+'title.webp',[56,138,874,205])+
